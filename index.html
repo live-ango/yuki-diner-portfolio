@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>结城食堂 · 游戏策划作品集</title>
+<meta name="description" content="游戏策划作品集：结城食堂（Unity 2D 限时经营游戏）与空想花庭机制拆解报告。聚焦系统设计、数值节奏、关卡教学与体验诊断。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top"><span class="brand-mark">结</span><span>结城食堂<small>游戏策划作品集</small></span></a>
+    <nav class="nav" id="nav">
+      <a href="#top">首页</a>
+      <a href="#diner">结城食堂</a>
+      <a href="#analysis">机制拆解</a>
+      <a href="#skills">能力映射</a>
+      <a href="#about">关于我</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> GAME DESIGN PORTFOLIO · 2026</div>
+        <h1>结城食堂<span class="h1-en">Yuki's Diner</span></h1>
+        <p class="hero-lead">用规则搭骨架，用数值调节奏，用反馈给温度。</p>
+        <p class="hero-desc">这里收录两个完整项目：一款从策划案到 Unity 实现全程落地的 2D 限时经营游戏《结城食堂》，以及一份针对《明日方舟》SideStory「空想花庭」的机制拆解报告。前者证明我能把设计变成可玩的系统，后者证明我能把体验拆回可执行的结论。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#diner">查看项目 <span>↘</span></a>
+          <a class="btn btn-ghost" href="docs/结城食堂_完整游戏策划案.docx" download>下载完整策划案</a>
+        </div>
+        <div class="hero-meta">
+          <span>系统设计</span><span>数值配置</span><span>关卡节奏</span><span>体验诊断</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="art-halo"></div>
+        <img class="art-sketch" src="assets/character-sketch.jpg" alt="结城食堂角色线稿">
+        <img class="art-character" src="assets/character.png" alt="结城食堂角色立绘">
+        <div class="art-caption"><b>结城</b><span>食堂帮手 / 序章与结局叙事承载者</span></div>
+      </div>
+    </div>
+    <div class="wrap stat-strip">
+      <div><b>7</b><span>天营业周期</span></div>
+      <div><b>80s</b><span>单局时长</span></div>
+      <div><b>5</b><span>道菜品配置</span></div>
+      <div><b>4</b><span>个存档槽</span></div>
+      <div><b>8</b><span>关费用曲线样本</span></div>
+    </div>
+  </section>
+
+  <!-- PROJECT 1 -->
+  <section class="section" id="diner">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-no">01 / PROJECT</div>
+        <h2>结城食堂</h2>
+        <p class="section-sub">限时经营 × 订单匹配 × 轻叙事｜2D 单机小游戏｜Unity 实现</p>
+        <div class="tags"><span>已实现</span><span>系统设计</span><span>数值配置</span><span>UI 规范</span><span>编辑器工具</span></div>
+      </div>
+
+      <div class="intro-grid">
+        <div class="card prose">
+          <h3>一句话定位</h3>
+          <p>玩家在结城经营的食堂中担任帮手，在每天 <b>80 秒</b>的营业时间里接待客人、读取订单、选择菜品、完成制作并在耐心耗尽前交付，最终达成当日营收指标。7 天构成完整的养成与难度递进曲线，前后各插入一段视觉小说式过场。</p>
+          <h3>设计重点</h3>
+          <ul class="check-list">
+            <li>以 80 秒单局形成紧凑节奏，5～10 分钟即可体验一次完整循环</li>
+            <li>用「点菜 → 下单 → 交付」三步降低理解成本，首关即可学会</li>
+            <li>通过可配置的客流高峰与 VIP / 加急乘数调节短时压力</li>
+            <li>收益、星级、游玩时长落盘，支持重玩优化路线</li>
+          </ul>
+        </div>
+        <aside class="card fact-card">
+          <h3>项目名片</h3>
+          <dl>
+            <div><dt>类型</dt><dd>2D 单机 · 限时经营</dd></div>
+            <div><dt>引擎</dt><dd>Unity（UGUI / TextMesh Pro）</dd></div>
+            <div><dt>版本</dt><dd>v1.2 · 2026-11-06</dd></div>
+            <div><dt>关卡</dt><dd>7 天递进 + 序章 / 结局</dd></div>
+            <div><dt>角色</dt><dd>策划 / 数值 / UI 规范 / 实现</dd></div>
+            <div><dt>交付物</dt><dd>策划案 · 可运行工程 · 编辑器工具</dd></div>
+          </dl>
+          <div class="dish-strip">
+            <img src="assets/dishes/Dish_Hamburger.png" alt="汉堡图标">
+            <img src="assets/dishes/Dish_Sandwich.png" alt="三明治图标">
+            <img src="assets/dishes/Dish_Tempura.png" alt="天妇罗图标">
+            <img src="assets/dishes/Dish_Curry.png" alt="咖喱图标">
+            <img src="assets/dishes/Dish_Sushi.png" alt="寿司图标">
+          </div>
+          <p class="mini-note">5 道菜品图标来自项目实际美术资源</p>
+        </aside>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title"><span>核心循环</span> 六个环节构成一条主链</h3>
+        <div class="flow">
+          <div class="flow-step"><b>01</b><span>刷客</span><small>固定站位 / 高峰加速</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><b>02</b><span>下单</span><small>2 秒后推小票</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><b>03</b><span>选菜</span><small>切换选中 / 刷新金额</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><b>04</b><span>提交</span><small>多重集合匹配</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><b>05</b><span>制作 / 交付</span><small>耐心停表 / 连击</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><b>06</b><span>判定</span><small>达标通关 / 超时失败</small></div>
+        </div>
+        <p class="caption">顾客状态：下单中 → 等待（耐心下降）→ 吃饭（停表）→ 付款 / 离场；超时走「跑单前摇 → 跑单」。小票与顾客通过 orderId 一一绑定，只有存在在场客人认领的订单才会上板，封死空场刷单漏洞。</p>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title"><span>系统设计</span> 规则口径可直接落地</h3>
+        <div class="grid-3">
+          <article class="card feature">
+            <div class="feature-icon">A</div>
+            <h4>顾客与订单</h4>
+            <p>固定站位 + 冷却补人；随机 12 秒客流高峰使补人间隔减半。VIP（账单 ×1.5）与加急（耐心 ×0.6 / 账单 ×1.3）互斥掷骰，并用金色放大 / 红色身体提供持续可见标识。耐心三档表情预警：^o^ → ⊙_⊙ → &gt;_&lt;。</p>
+          </article>
+          <article class="card feature">
+            <div class="feature-icon">B</div>
+            <h4>小票与结算</h4>
+            <p>按菜名多重集合匹配小票，数量与种类完全一致才成立；制作时长为各菜 prepSeconds 之和，最小 0.5 秒。通关弹二选一（存档进下一关 / 返回主页），失败弹独立全屏面板显示差额、台词与三个按钮。</p>
+          </article>
+          <article class="card feature">
+            <div class="feature-icon">C</div>
+            <h4>存档与过场</h4>
+            <p>4 个 PlayerPrefs 存档槽，记录关卡、资产、星级、累计营收与观看标记。序章 6 句、结局两页 8 句，14 字/秒打字机；关键字暖金高亮，播放使用 unscaled 时间不受暂停影响，换档重开仍可重看。</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title"><span>数值设计</span> 指标、客流、耐心三条曲线共同塑造难度</h3>
+        <div class="table-wrap card">
+          <table>
+            <thead><tr><th>天数</th><th>菜单数</th><th>营收指标</th><th>同时客人数</th><th>耐心基准</th><th>每菜加时</th><th>解锁提示</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>3</td><td>$90</td><td>3</td><td>12s</td><td>4s</td><td>—</td></tr>
+              <tr><td>2</td><td>4</td><td>$130</td><td>3</td><td>12s</td><td>4s</td><td>咖喱也成功做出来了，要先尝尝看吗？</td></tr>
+              <tr><td>3</td><td>5</td><td>$180</td><td>4</td><td>12s</td><td>4s</td><td>唔，五道菜了，总感觉......后面会很忙呢</td></tr>
+              <tr><td>4</td><td>5</td><td>$230</td><td>4</td><td>11s</td><td>4s</td><td>客人比昨天多了些，别急，一个个来就好</td></tr>
+              <tr><td>5</td><td>5</td><td>$285</td><td>5</td><td>10s</td><td>3s</td><td>五位客人一起进门，你也渐渐习惯了吧</td></tr>
+              <tr><td>6</td><td>5</td><td>$345</td><td>5</td><td>9s</td><td>3s</td><td>大家似乎都赶时间呢，我们再快一点吧</td></tr>
+              <tr><td>7</td><td>5</td><td>$410</td><td>5</td><td>8s</td><td>3s</td><td>一步步走到现在，你也辛苦了呢</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="chart-card card">
+          <div class="chart-title">营收指标递进 <span>$90 → $410 · 约 4.6 倍</span></div>
+          <div class="bars">
+            <div class="bar-item"><div class="bar" style="height:22%"></div><span>D1</span><b>90</b></div>
+            <div class="bar-item"><div class="bar" style="height:32%"></div><span>D2</span><b>130</b></div>
+            <div class="bar-item"><div class="bar" style="height:44%"></div><span>D3</span><b>180</b></div>
+            <div class="bar-item"><div class="bar" style="height:56%"></div><span>D4</span><b>230</b></div>
+            <div class="bar-item"><div class="bar" style="height:69%"></div><span>D5</span><b>285</b></div>
+            <div class="bar-item"><div class="bar" style="height:84%"></div><span>D6</span><b>345</b></div>
+            <div class="bar-item"><div class="bar" style="height:100%"></div><span>D7</span><b>410</b></div>
+          </div>
+        </div>
+        <div class="table-wrap card">
+          <table>
+            <thead><tr><th>顺序</th><th>菜品</th><th>售价</th><th>制作时长</th><th>实际解锁日</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>汉堡</td><td>$15</td><td>2.6s</td><td>第 1 天</td></tr>
+              <tr><td>2</td><td>三明治</td><td>$11</td><td>2.2s</td><td>第 1 天</td></tr>
+              <tr><td>3</td><td>天妇罗</td><td>$24</td><td>3.2s</td><td>第 1 天</td></tr>
+              <tr><td>4</td><td>咖喱</td><td>$19</td><td>2.9s</td><td>第 2 天</td></tr>
+              <tr><td>5</td><td>寿司</td><td>$22</td><td>2.0s</td><td>第 3 天</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">耐心公式：patience = patienceBase + 菜品数 × patiencePer。难度节奏为「菜单扩张 → 人流提升 → 时间压缩 → 综合压力」四段式；第 5 天起每菜加时从 4s 降到 3s，后期要求在「先做高单价单」与「先救濒临跑单单」之间取舍。</p>
+      </div>
+
+      <div class="block split-block">
+        <div>
+          <h3 class="block-title"><span>工程落地</span> 配置与编辑器工具</h3>
+          <div class="chips">
+            <span>5 个 Dish ScriptableObject</span><span>LevelConfig.cs</span><span>StoryConfig.cs</span>
+            <span>LevelRunner.cs</span><span>SaveSlot.cs + PlayerPrefs</span><span>台词速改窗口</span>
+            <span>测试过场菜单</span><span>测试失败弹窗</span><span>VIP / 加急外观测试</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="block-title"><span>已修复问题</span> 从实现中回收的经验</h3>
+          <ol class="fix-list">
+            <li>空 TMP / 装饰图遮挡点击 → 关闭展示型元素射线 + 运行时诊断日志</li>
+            <li>失败弹窗不显示、文字按钮重叠 → 运行时构建独立全屏弹窗 + 绝对定位</li>
+            <li>加急顾客缺乏可见标识 → 增加红色身体，与订单文字同色</li>
+            <li>粒子速度曲线模式不一致报错 → 三轴统一为 Constant</li>
+            <li>富文本打字截断导致标签不闭合 → 截断时统计可见字符并补闭合标签</li>
+            <li>v1 旧存档星级错位 → v2 写盘时按 clearedLevel 记星</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="download-row">
+        <a class="btn btn-primary" href="docs/结城食堂_完整游戏策划案.docx" download>完整策划案 .docx ↓</a>
+        <a class="btn btn-ghost" href="unity-project/Assets/Scripts/Core/GameManager.cs">查看 Unity 核心脚本 ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/" target="_blank" rel="noopener">完整工程仓库 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT 2 -->
+  <section class="section section-alt" id="analysis">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-no">02 / ANALYSIS</div>
+        <h2>空想花庭 · 机制拆解</h2>
+        <p class="section-sub">《明日方舟》SideStory｜HE-1 ~ HE-8 及额外关卡｜控制度、资源冲突与不可学习性分析</p>
+        <div class="tags"><span>机制拆解</span><span>费用曲线实测</span><span>教学递进</span><span>失败归因</span><span>改版对接</span></div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-label">核心结论</div>
+        <p>全部机制围绕唯一资源「<b>部署费用</b>」展开：<b>干员部署</b>、<b>圣像激活</b>、<b>木板修复</b>三个消耗口共同争夺这一资源池。关卡难度并非线性提升敌方强度，而是通过改变<b>费用消耗的分布形态</b>制造差异化挑战。</p>
+      </div>
+
+      <div class="analysis-grid">
+        <div class="card figure-card">
+          <img src="assets/resource-flow.png" alt="部署费用在三个消耗口之间的分配关系图">
+          <p class="caption">图 1｜部署费用在干员部署、圣像激活、木板修复三个消耗口之间的分配关系</p>
+        </div>
+        <div class="card prose">
+          <h3>资源结构</h3>
+          <p>费用自然回复为开局 10 点、之后 1 秒/点。敌方词条（偷费、限制回复、隐匿、空降）全部指向同一资源池；先锋干员在输出与回费间难以兼顾，需携带多位，又进一步压缩费用与部署位。通关的核心要点因此落在<b>费用回转与分配</b>。</p>
+          <h3>实测口径</h3>
+          <p>以 HE-6 / HE-7 / HE-8 为例统计费用消耗：</p>
+          <ul class="check-list">
+            <li>HE-6：干员部署 195 + 圣像 80，部署费用约占总体 71%</li>
+            <li>HE-7：干员部署 176 + 木板 30，部署费用约占总体 85%</li>
+            <li>HE-8：干员部署 156 + 圣像 70，二者合计 226</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title"><span>费用消耗结构</span> 每关的考核重心不同</h3>
+        <div class="stack-card card">
+          <div class="stack-row"><span class="stack-label">HE-6</span><div class="stack-track"><i class="seg-a" style="width:71%">干员 195</i><i class="seg-b" style="width:29%">圣像 80</i></div></div>
+          <div class="stack-row"><span class="stack-label">HE-7</span><div class="stack-track"><i class="seg-a" style="width:85%">干员 176</i><i class="seg-c" style="width:15%">木板 30</i></div></div>
+          <div class="stack-row"><span class="stack-label">HE-8</span><div class="stack-track"><i class="seg-a" style="width:69%">干员 156</i><i class="seg-b" style="width:31%">圣像 70</i></div></div>
+          <div class="legend"><span><i class="seg-a"></i>干员部署</span><span><i class="seg-b"></i>圣像激活</span><span><i class="seg-c"></i>木板修复</span></div>
+          <p class="caption">占比依据报告给出的「部署费用约占总体费用」口径；HE-8 为干员部署约 69%，圣像费用 70 为绝对消耗值。数值用于展示分配形态差异，非同一归一化口径。</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title"><span>曲线分层</span> 三类费用压力模型</h3>
+        <div class="grid-3">
+          <article class="card feature"><div class="feature-icon">Ⅰ</div><h4>入门平缓型</h4><p>HE-1 / HE-2 / HE-4：消耗峰值不超过 30，负向缺口浅、空窗短，出怪节奏均匀，起玩法教学作用。</p></article>
+          <article class="card feature"><div class="feature-icon">Ⅱ</div><h4>集中爆发型</h4><p>HE-5 / HE-6 / HE-7：单点峰值极高（HE-7 约 62、HE-6 约 58、HE-5 约 40），高压波次集中，需提前囤费；波次后有较长低压力间隙。</p></article>
+          <article class="card feature"><div class="feature-icon">Ⅲ</div><h4>持续震荡型</h4><p>HE-3 / HE-8：HE-3 为单点脉冲，风险集中于少数波次；HE-8 全程高频起伏、缺少稳定囤费窗口，考验持续资源调度。</p></article>
+        </div>
+        <div class="figure-pair">
+          <div class="card figure-card"><img src="assets/he1-curve.png" alt="HE-1 部署费用曲线"><p class="caption">图 2｜HE-1：入门平缓型费用曲线</p></div>
+          <div class="card figure-card"><img src="assets/he8-curve.png" alt="HE-8 部署费用曲线"><p class="caption">图 9｜HE-8：全程持续震荡型费用曲线</p></div>
+        </div>
+      </div>
+
+      <div class="block split-block">
+        <div>
+          <h3 class="block-title"><span>教学递进</span> 供给与考核的落差</h3>
+          <div class="table-wrap card">
+            <table>
+              <thead><tr><th>机制</th><th>首次教学</th><th>首次考核</th><th>强度</th></tr></thead>
+              <tbody>
+                <tr><td>圣像系统</td><td>HE-TR-1</td><td>HE-TR-1</td><td>低</td></tr>
+                <tr><td>临时步道</td><td>HE-TR-2</td><td>HE-TR-2</td><td>较高</td></tr>
+                <tr><td>塌落墙垣 / 落石</td><td>HE-TR-2</td><td>HE-TR-2</td><td>高</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">HE-TR-1 教的核心概念数量为 1（圣像），HE-2 首次考核的概念数量为 2（圣像 + 临时步道）。临时步道先于教学关出现，说明考核重点并非其本身，而是与落石的协同应用。</p>
+        </div>
+        <div>
+          <h3 class="block-title"><span>问题归因</span> 按严重程度排序</h3>
+          <div class="table-wrap card">
+            <table>
+              <thead><tr><th>严重度</th><th>问题</th><th>归因</th></tr></thead>
+              <tbody>
+                <tr><td>① 最严重</td><td>居民被击杀</td><td>干员部署位置不正确</td></tr>
+                <tr><td>② 次严重</td><td>居民恐慌跑进坑洞</td><td>部署费用不足</td></tr>
+                <tr><td>③ 第三</td><td>干员被击倒</td><td>练度不足</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">问题①的归因与社区共识不一致：无论费用是否充足，未及时击杀 / 阻挡敌方单位都会导致圣像被毁、居民在移动途中死亡。这一判断由 HE-6 第 9 个敌方出场案例支撑。</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title"><span>改版方案</span> 从诊断到可对接的需求</h3>
+        <div class="grid-2">
+          <article class="card plan recommended">
+            <div class="plan-tag">方案 A · 推荐</div>
+            <h4>信息层改造</h4>
+            <ol><li>居民恐慌加速前增加视觉预警</li><li>居民行进路线增加高亮显示</li><li>即将跑进坑洞前增加警惕预警</li></ol>
+            <p>改动小、保留费用多线消耗的可玩性，优先解决「不可学习性问题」。</p>
+          </article>
+          <article class="card plan">
+            <div class="plan-tag">方案 B · 备选</div>
+            <h4>结构层改造</h4>
+            <ol><li>圣像覆盖范围扩大</li><li>居民移动速度增加</li><li>地板耐久增加</li></ol>
+            <p>代价：提高居民安全线、减少部署费用投入，但会削减多线消耗玩法的核心可玩性。</p>
+          </article>
+        </div>
+        <div class="req-box card">
+          <b>程序 / UI 美术需求对接</b>
+          <div class="chips"><span>恐慌加速前屏幕边缘红光预警</span><span>圣像可用窗口倒计时 UI</span><span>坑洞前惊叹号预警</span><span>落石路径预判虚线</span></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title"><span>横向对照</span> 与「风雪过境」的差异</h3>
+        <div class="table-wrap card">
+          <table>
+            <thead><tr><th>维度</th><th>空想花庭</th><th>风雪过境</th></tr></thead>
+            <tbody>
+              <tr><td>核心资源</td><td>部署费用</td><td>异常状态</td></tr>
+              <tr><td>NPC 系统</td><td>攻击扣除部署费用的中立居民</td><td>攻击施加寒冷状态</td></tr>
+              <tr><td>教学递进</td><td>多独立机制并行加载，供给与考核错配</td><td>单核心机制，分步解锁，梯度验证</td></tr>
+              <tr><td>玩家控制度</td><td>高</td><td>低</td></tr>
+              <tr><td>社区口碑</td><td>差</td><td>好</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">复盘反思：最初误以为「居民靠近时必须开启圣像」，数据推翻了这一假设——在保证存活的前提下可适当消耗居民血量，优先把费用投入防线搭建。下一次会在关卡分析中更注重机制本身，并坚持多维度综合考验。</p>
+      </div>
+
+      <div class="download-row">
+        <a class="btn btn-primary" href="docs/空想花庭机制拆解报告.pdf" download>下载完整拆解报告 .pdf ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-no">03 / MAPPING</div>
+        <h2>能力映射</h2>
+        <p class="section-sub">每个能力声明都对应可查证的交付物，而不是自评标签</p>
+      </div>
+      <div class="skill-grid">
+        <article class="card skill"><span class="skill-no">01</span><h4>系统规则设计</h4><p>把状态、资源、事件写成可直接实现的口径：顾客 5 态流转、小票 3 态流转、orderId 绑定防刷单。</p><small>证据：结城食堂策划案 §2–3</small></article>
+        <article class="card skill"><span class="skill-no">02</span><h4>数值与节奏</h4><p>用指标 / 客流 / 耐心三条曲线塑造 7 天难度递进；用 VIP 与加急乘数制造轻微随机扰动。</p><small>证据：七关配置表、菜品配置表</small></article>
+        <article class="card skill"><span class="skill-no">03</span><h4>关卡与教学</h4><p>识别教学供给与考核需求的错配，判断机制联动才是真实考点，并给出分关归因。</p><small>证据：空想花庭教学递进表、附录 B 机制时间表</small></article>
+        <article class="card skill"><span class="skill-no">04</span><h4>体验诊断</h4><p>以失败案例和数据为依据排序问题，区分「部署位置」「费用不足」「练度不足」三类归因。</p><small>证据：空想花庭 §5 问题定位与复盘</small></article>
+        <article class="card skill"><span class="skill-no">05</span><h4>数据与可视化表达</h4><p>把 8 关费用曲线横向对比，归纳出平缓 / 爆发 / 震荡三类压力模型，结论可由图表回溯。</p><small>证据：空想花庭 §4 费用曲线实测</small></article>
+        <article class="card skill"><span class="skill-no">06</span><h4>工具与协作落地</h4><p>自建台词速改与测试菜单，明确程序参数、UI / 美术提示，把设计交付推进到可联调状态。</p><small>证据：Diner 编辑器工具、§7 需求对接</small></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section section-dark" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <div class="section-no light">04 / ABOUT</div>
+        <h2>关于我</h2>
+        <p class="about-lead">这里留给真实个人信息。投递前请把下面的占位替换为你的姓名、联系方式与简历链接；作品集本身不需要虚构经历，两个项目已经足够说明能力边界。</p>
+        <div class="contact-list">
+          <div><span>姓名 / 求职方向</span><b class="placeholder">待补充 · 游戏策划（系统 / 数值 / 关卡）</b></div>
+          <div><span>邮箱</span><b class="placeholder">待补充</b></div>
+          <div><span>电话 / 微信</span><b class="placeholder">待补充</b></div>
+          <div><span>简历 PDF</span><b class="placeholder">待补充链接</b></div>
+          <div><span>GitHub</span><b class="placeholder">当前仓库地址（发布后填入）</b></div>
+        </div>
+      </div>
+      <div class="about-note">
+        <h3>投递建议</h3>
+        <p>简历里建议只放一行链接，指向本作品集首页；把「结城食堂」写成已实现项目，把「空想花庭」写成机制拆解样本。面试时优先讲：为什么用 orderId 绑定防刷单、为什么把难度拆成三条曲线、为什么最终推荐信息层改版而不是结构层改版。</p>
+        <a class="btn btn-light" href="#top">回到顶部 ↑</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner"><span>结城食堂 · 游戏策划作品集</span><span>系统设计 / 数值配置 / 关卡节奏 / 体验诊断</span><span>© 2026</span></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
