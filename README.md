@@ -35,7 +35,7 @@ git push -u origin main
 
 ## 投递前需要替换的占位内容
 
-`index.html` 的 `#about` 区域包含姓名、邮箱、电话 / 微信、简历 PDF、GitHub 链接的占位文字，请替换为真实信息；「完整工程仓库」按钮目前指向 GitHub 首页，发布后改成实际仓库地址。
+`index.html` 的 `#about` 区域包含姓名、邮箱、电话 / 微信、简历 PDF 的占位文字，请替换为真实信息。「完整工程仓库」按钮已指向本仓库的 `unity-project/` 目录。
 
 ## 内容来源
 
