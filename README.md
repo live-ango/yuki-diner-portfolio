@@ -7,6 +7,7 @@
 - `index.html` — 作品集主页
 - `styles.css` / `script.js` — 样式与轻量交互
 - `assets/` — 角色立绘、菜品图标、报告图表（已压缩）
+- `webgl/` — Unity WebGL 网页版构建产物，可在浏览器直接试玩（已开启解压回退，兼容 GitHub Pages）
 - `docs/` — 邱敏简历 PDF、原始策划案 DOCX 与机制拆解报告 PDF
 - `unity-project/` — 精简后的 Unity 工程源码（Scripts / Scenes / Prefabs / Art / Resources / Editor / ProjectSettings / Packages），已剔除 Library、字体大文件与备份文件
 
